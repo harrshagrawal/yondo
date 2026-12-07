@@ -26,7 +26,7 @@ export function SignIn({ title, note, redirect }) {
     const sb = supabase(); const to = `${window.location.origin}${redirect}`
     let res
     if (mode === 'in') res = await sb.auth.signInWithPassword({ email, password })
-    else if (mode === 'up') { res = await sb.auth.signUp({ email, password, options: { emailRedirectTo: to } }); if (!res.error && !res.data.session) setMsg('Check your email and open the confirmation link, then sign in here.') }
+    else if (mode === 'up') { res = await sb.auth.signUp({ email, password, options: { emailRedirectTo: to } }); if (!res.error && !res.data.session) { setMsg('Account created. We sent a confirmation link to your email (check spam too). Open it once, then come back to this page and sign in.'); setMode('in') } }
     else { res = await sb.auth.resetPasswordForEmail(email, { redirectTo: to }); if (!res.error) setMsg('If that email has an account, a reset link is on its way.') }
     setBusy(false); if (res.error) setMsg(res.error.message)
   }

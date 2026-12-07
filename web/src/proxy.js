@@ -16,5 +16,5 @@ export function proxy(request) {
   return NextResponse.rewrite(url)
 }
 export const config = {
-  matcher: ['/((?!_next|api|admin|partner|mascot|sitemap.xml|robots.txt|llms.txt|manifest.webmanifest|.*\\.[a-zA-Z0-9]+$).*)'],
+  matcher: ['/((?!_next/|api/|admin$|admin/|partner$|partner/|mascot/|sitemap\\.xml$|robots\\.txt$|llms\\.txt$|manifest\\.webmanifest$|.*\\.[a-zA-Z0-9]+$).*)'],
 }

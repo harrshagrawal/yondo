@@ -57,3 +57,5 @@ p { text-wrap: pretty; }
 .prose-yx h3 { font-size: 1.15rem; font-weight: 700; margin: 1.4em 0 .4em; }
 .prose-yx ul { list-style: disc; padding-inline-start: 1.3em; margin: 0 0 1em; line-height: 1.7; }
 .prose-yx a { color: var(--color-teal-deep); text-decoration: underline; }
+
+body:has(#book) .wa-float { display: none; }

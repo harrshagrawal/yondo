@@ -23,7 +23,7 @@ export default async function Layout({ children, params }) {
         <main id="main">{children}</main>
         <Footer locale={locale} t={t} settings={settings} categories={categories} />
         <a href={waLink(settings.contact.whatsapp)} rel="noopener" aria-label={t('nav.whatsapp')}
-          className="fixed bottom-5 end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#1fa855] text-white shadow-lg lg:hidden"><WhatsAppIcon size={28} /></a>
+          className="wa-float fixed bottom-5 end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#1fa855] text-white shadow-lg lg:hidden"><WhatsAppIcon size={28} /></a>
         <JsonLd data={orgLd(settings)} />
         <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: SITE_URL, name: settings.brand.name, publisher: { '@id': `${SITE_URL}/#org` }, inLanguage: locale,
           potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/experiences?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }} />

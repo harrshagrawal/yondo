@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getSettings, getTexts, getCategories, getExperiences, getExperience } from '@/lib/data'
 import BookingPanel from '@/components/BookingPanel'
+import BookBar from '@/components/BookBar'
 import ExperienceCard from '@/components/ExperienceCard'
 import { Faq, JsonLd, Crumbs } from '@/components/Shell'
 import { img, srcSet } from '@/lib/img'
@@ -69,8 +70,8 @@ export default async function Page({ params }) {
   return (
     <div className="wrap pt-6">
       <Crumbs items={crumbs} />
-      <div className="mt-5 grid gap-10 lg:grid-cols-[1fr_400px] lg:items-start">
-        <article className="min-w-0">
+      <div className="mt-5 grid gap-x-10 gap-y-8 lg:grid-cols-[1fr_400px] lg:items-start">
+        <div className="min-w-0 lg:col-start-1">
           <h1 className="text-[2rem] leading-tight font-extrabold md:text-[2.75rem]">{t('exp.h1', { name: f.name })}</h1>
           <p className="mt-2 text-ink-soft">{f.area}{e.emirate && !String(f.area).includes(e.emirate) ? `, ${e.emirate}` : ''}</p>
           <figure className="mt-6">
@@ -82,8 +83,15 @@ export default async function Page({ params }) {
             <h2 id="glance" className="font-bold">{t('exp.glance')}</h2>
             <p className="mt-2 text-[17px] leading-relaxed">{answer}</p>
           </section>
+        </div>
 
-          {pick(e.description, locale) ? <section className="mt-10"><h2 className="text-2xl font-extrabold">{t('exp.about', { name: f.name })}</h2><p className="mt-3 text-[17px] leading-[1.75] max-w-[68ch]">{pick(e.description, locale)}</p></section>
+        <aside className="min-w-0 scroll-mt-20 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-20 lg:self-start" id="book">
+          {options.length ? <BookingPanel exp={{ id: e.id, slug: e.slug, name: f.name }} options={options} L={bookingLabels(t)} locale={locale} whatsapp={s.contact.whatsapp} compact={options.length > 4} />
+            : <div className="stub p-6"><p className="font-bold text-lg">{t('card.on_request')}</p><p className="mt-2 text-ink-soft">{t('onreq.text')}</p><a className="btn btn-sun mt-4 w-full" href={lp(locale, '/groups')}>{t('quote.title')}</a></div>}
+        </aside>
+
+        <article className="min-w-0 lg:col-start-1">
+          {pick(e.description, locale) ? <section><h2 className="text-2xl font-extrabold">{t('exp.about', { name: f.name })}</h2><p className="mt-3 text-[17px] leading-[1.75] max-w-[68ch]">{pick(e.description, locale)}</p></section>
             : <p className="mt-8 text-[17px] leading-[1.75] max-w-[68ch]">{pick(e.blurb, locale)}</p>}
 
           {highlights.length ? (
@@ -122,16 +130,13 @@ export default async function Page({ params }) {
           <p className="mt-8 text-[13px] text-ink-soft max-w-[68ch]">{t('footer.disclaimer')}</p>
         </article>
 
-        <aside className="min-w-0 lg:sticky lg:top-20" id="book">
-          {options.length ? <BookingPanel exp={{ id: e.id, slug: e.slug, name: f.name }} options={options} L={bookingLabels(t)} locale={locale} whatsapp={s.contact.whatsapp} />
-            : <div className="stub p-6"><p className="font-bold text-lg">{t('card.on_request')}</p><p className="mt-2 text-ink-soft">{t('onreq.text')}</p><a className="btn btn-sun mt-4 w-full" href={lp(locale, '/groups')}>{t('quote.title')}</a></div>}
-        </aside>
       </div>
 
       {related.length ? (
         <section className="pt-20"><h2 className="text-2xl font-extrabold">{t('exp.related', { category: catName })}</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{related.map((x) => <ExperienceCard key={x.slug} e={x} locale={locale} t={t} />)}</div></section>
       ) : null}
+      {options.length && f.from ? <BookBar label={`${t('card.from')} ${aed(f.from.amount)}`} sub={f.unit} cta={t('exp.choose')} /> : null}
       <JsonLd data={productLd} /><JsonLd data={placeLd} /><JsonLd data={crumbLd(crumbs)} /><JsonLd data={faqLd(faqs)} />
     </div>
   )
