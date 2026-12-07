@@ -1,0 +1,15 @@
+{
+  "name": "yondo-experiences",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": {
+    "@fontsource-variable/onest": "latest",
+    "@fontsource/ibm-plex-sans-arabic": "latest",
+    "@supabase/supabase-js": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": { "@tailwindcss/postcss": "latest", "tailwindcss": "latest" }
+}
