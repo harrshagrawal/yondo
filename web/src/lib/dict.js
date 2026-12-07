@@ -1,7 +1,7 @@
 // Default site texts. Any key can be overridden per language from the backend panel (Website texts).
 export const DICT = {
   en: {
-    'nav.experiences': 'Experiences', 'nav.groups': 'Groups', 'nav.partners': 'Resell with us', 'nav.track': 'Track a booking', 'nav.how': 'How booking works', 'nav.whatsapp': 'WhatsApp us', 'nav.menu': 'Menu',
+    'nav.experiences': 'Experiences', 'nav.groups': 'Groups', 'nav.partners': 'Resell with us', 'nav.track': 'Track a booking', 'nav.how': 'How booking works', 'nav.whatsapp': 'WhatsApp us', 'nav.menu': 'Menu', 'strip.licensed': 'UAE licensed company, licence', 'hero.popular': 'Popular:',
     'hero.title': 'Tickets across the UAE, confirmed by a real person before you pay.',
     'hero.sub': 'Theme parks, Burj Khalifa, helicopter tours, water sports and more. Choose a ticket, we check availability and reply on WhatsApp, then you pay by secure link.',
     'hero.search': 'Search Burj Khalifa, Ferrari World, jet ski…', 'hero.search_btn': 'Find tickets',
@@ -33,7 +33,7 @@ export const DICT = {
     'faq.q6': 'Which payment methods do you accept?', 'faq.a6': 'Card and Apple Pay through a secure payment link, or bank transfer in AED.',
     'footer.disclaimer': 'Yondo Experiences is an independent ticket seller. Attraction names and trademarks belong to their owners and are used only to describe the tickets on sale.',
     'footer.explore': 'Explore', 'footer.help': 'Help', 'footer.company': 'Company', 'footer.rights': 'All rights reserved.', 'footer.about': 'About us', 'footer.contact': 'Contact', 'footer.guides': 'Guides',
-    'card.from': 'From', 'card.per_person': 'per person', 'card.per_trip': 'per booking', 'card.on_request': 'Price on request', 'card.view': 'View tickets',
+    'card.from': 'From', 'card.save': 'Save {pct}%', 'card.per_person': 'per person', 'card.per_trip': 'per booking', 'card.on_request': 'Price on request', 'card.view': 'View tickets',
     'exp.tickets': 'tickets', 'exp.h1': '{name} tickets', 'exp.glance': 'At a glance',
     'exp.answer': '{name} tickets start from {price} {unit} with Yondo Experiences. The venue is at {area}. Send a request with your date, we confirm on WhatsApp, and you pay by secure link before the e-ticket is sent.',
     'exp.answer_noprice': '{name} is at {area}. Prices depend on the date and group size, so send us a request and we reply on WhatsApp with a confirmed price.',
@@ -72,7 +72,7 @@ export const DICT = {
     'ppage.offer': 'Resident prices for {name}', 'ppage.code': 'Your code is applied automatically',
   },
   ar: {
-    'nav.experiences': 'التجارب', 'nav.groups': 'المجموعات', 'nav.partners': 'بِع تذاكرنا', 'nav.track': 'تتبّع الحجز', 'nav.how': 'كيف يتم الحجز', 'nav.whatsapp': 'راسلنا واتساب', 'nav.menu': 'القائمة',
+    'nav.experiences': 'التجارب', 'nav.groups': 'المجموعات', 'nav.partners': 'بِع تذاكرنا', 'nav.track': 'تتبّع الحجز', 'nav.how': 'كيف يتم الحجز', 'nav.whatsapp': 'راسلنا واتساب', 'nav.menu': 'القائمة', 'strip.licensed': 'شركة مرخصة في الإمارات، رخصة', 'hero.popular': 'الأكثر بحثاً:',
     'hero.title': 'تذاكر في كل الإمارات، يؤكدها لك موظف حقيقي قبل أن تدفع.',
     'hero.sub': 'مدن ألعاب، برج خليفة، جولات هليكوبتر، رياضات مائية والمزيد. اختر التذكرة، نتأكد من التوفر ونرد عليك عبر واتساب، ثم تدفع برابط آمن.',
     'hero.search': 'ابحث عن برج خليفة، عالم فيراري، جت سكي…', 'hero.search_btn': 'ابحث عن تذاكر',
@@ -104,7 +104,7 @@ export const DICT = {
     'faq.q6': 'ما طرق الدفع المتاحة؟', 'faq.a6': 'البطاقة و Apple Pay عبر رابط دفع آمن، أو تحويل بنكي بالدرهم.',
     'footer.disclaimer': 'يوندو إكسبيرينسز بائع تذاكر مستقل. أسماء الوجهات وعلاماتها التجارية ملك لأصحابها وتُستخدم فقط لوصف التذاكر المعروضة.',
     'footer.explore': 'استكشف', 'footer.help': 'المساعدة', 'footer.company': 'الشركة', 'footer.rights': 'جميع الحقوق محفوظة.', 'footer.about': 'من نحن', 'footer.contact': 'اتصل بنا', 'footer.guides': 'أدلة',
-    'card.from': 'من', 'card.per_person': 'للشخص', 'card.per_trip': 'للحجز', 'card.on_request': 'السعر عند الطلب', 'card.view': 'عرض التذاكر',
+    'card.from': 'من', 'card.save': 'وفّر {pct}%', 'card.per_person': 'للشخص', 'card.per_trip': 'للحجز', 'card.on_request': 'السعر عند الطلب', 'card.view': 'عرض التذاكر',
     'exp.tickets': 'تذاكر', 'exp.h1': 'تذاكر {name}', 'exp.glance': 'باختصار',
     'exp.answer': 'تبدأ تذاكر {name} من {price} {unit} مع يوندو إكسبيرينسز. الموقع: {area}. أرسل طلبك مع التاريخ، نؤكد عبر واتساب، ثم تدفع برابط آمن قبل إرسال التذكرة الإلكترونية.',
     'exp.answer_noprice': '{name} في {area}. الأسعار حسب التاريخ وعدد الأشخاص، أرسل طلبك ونرد عبر واتساب بسعر مؤكد.',
@@ -143,7 +143,7 @@ export const DICT = {
     'ppage.offer': 'أسعار خاصة لسكان {name}', 'ppage.code': 'يُطبق رمزك تلقائياً',
   },
   ru: {
-    'nav.experiences': 'Развлечения', 'nav.groups': 'Группам', 'nav.partners': 'Партнёрам', 'nav.track': 'Статус брони', 'nav.how': 'Как забронировать', 'nav.whatsapp': 'Написать в WhatsApp', 'nav.menu': 'Меню',
+    'nav.experiences': 'Развлечения', 'nav.groups': 'Группам', 'nav.partners': 'Партнёрам', 'nav.track': 'Статус брони', 'nav.how': 'Как забронировать', 'nav.whatsapp': 'Написать в WhatsApp', 'nav.menu': 'Меню', 'strip.licensed': 'Компания с лицензией ОАЭ, лицензия', 'hero.popular': 'Популярное:',
     'hero.title': 'Билеты по всем ОАЭ: живой человек подтверждает бронь до оплаты.',
     'hero.sub': 'Тематические парки, Бурдж-Халифа, вертолётные туры, водные развлечения и многое другое. Выберите билет, мы проверим наличие и ответим в WhatsApp, после чего вы платите по защищённой ссылке.',
     'hero.search': 'Бурдж-Халифа, Ferrari World, гидроцикл…', 'hero.search_btn': 'Найти билеты',
@@ -175,7 +175,7 @@ export const DICT = {
     'faq.q6': 'Какие способы оплаты вы принимаете?', 'faq.a6': 'Карта и Apple Pay по защищённой ссылке или банковский перевод в дирхамах.',
     'footer.disclaimer': 'Yondo Experiences является независимым продавцом билетов. Названия и товарные знаки достопримечательностей принадлежат их владельцам и используются только для описания билетов.',
     'footer.explore': 'Каталог', 'footer.help': 'Помощь', 'footer.company': 'Компания', 'footer.rights': 'Все права защищены.', 'footer.about': 'О нас', 'footer.contact': 'Контакты', 'footer.guides': 'Гиды',
-    'card.from': 'От', 'card.per_person': 'за человека', 'card.per_trip': 'за бронь', 'card.on_request': 'Цена по запросу', 'card.view': 'Смотреть билеты',
+    'card.from': 'От', 'card.save': 'Скидка {pct}%', 'card.per_person': 'за человека', 'card.per_trip': 'за бронь', 'card.on_request': 'Цена по запросу', 'card.view': 'Смотреть билеты',
     'exp.tickets': 'билеты', 'exp.h1': '{name}: билеты', 'exp.glance': 'Коротко',
     'exp.answer': 'Билеты в {name} стоят от {price} {unit} в Yondo Experiences. Адрес: {area}. Отправьте заявку с датой, мы подтвердим в WhatsApp, и вы оплатите по защищённой ссылке до отправки электронного билета.',
     'exp.answer_noprice': '{name} находится по адресу: {area}. Цена зависит от даты и размера группы: отправьте заявку, и мы ответим в WhatsApp с подтверждённой ценой.',

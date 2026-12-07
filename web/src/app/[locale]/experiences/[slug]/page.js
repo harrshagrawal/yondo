@@ -5,7 +5,7 @@ import BookBar from '@/components/BookBar'
 import ExperienceCard from '@/components/ExperienceCard'
 import { Faq, JsonLd, Crumbs } from '@/components/Shell'
 import { img, srcSet } from '@/lib/img'
-import { aed, pick, fromPrice, today, localePath as lp } from '@/lib/format'
+import { aed, pick, fromPrice, today, offPct, localePath as lp } from '@/lib/format'
 import { meta, abs, crumbLd, faqLd } from '@/lib/seo'
 import { LOCALES, SITE_URL } from '@/lib/config'
 import { bookingLabels } from '@/lib/labels'
@@ -108,8 +108,8 @@ export default async function Page({ params }) {
                     {options.flatMap((o) => o.price_periods.filter((p) => p.ends_on >= today()).sort((a, b) => (a.starts_on > b.starts_on ? 1 : -1)).map((p, i) => (
                       <tr key={p.id} className="border-t border-line align-top">
                         <th scope="row" className="px-4 py-3 text-start font-medium">{i === 0 ? pick(o.name, locale) : <span className="sr-only">{pick(o.name, locale)}</span>}</th>
-                        <td className="px-4 py-3 font-semibold tabular-nums whitespace-nowrap">{p.sell_adult != null ? aed(p.sell_adult) : `${aed(p.sell_trip)} ${t('card.per_trip')}`}</td>
-                        <td className="px-4 py-3 tabular-nums whitespace-nowrap">{p.sell_adult == null ? '' : p.sell_child != null ? aed(p.sell_child) : t('exp.same_price')}</td>
+                        <td className="px-4 py-3 font-semibold tabular-nums whitespace-nowrap">{offPct(p.sell_adult ?? p.sell_trip, p.list_adult ?? p.list_trip) ? <s className="me-1.5 font-normal text-ink-soft">{aed(p.list_adult ?? p.list_trip)}</s> : null}{p.sell_adult != null ? aed(p.sell_adult) : `${aed(p.sell_trip)} ${t('card.per_trip')}`}</td>
+                        <td className="px-4 py-3 tabular-nums whitespace-nowrap">{p.sell_adult == null ? '' : p.sell_child != null ? <>{offPct(p.sell_child, p.list_child) ? <s className="me-1.5 text-ink-soft">{aed(p.list_child)}</s> : null}{aed(p.sell_child)}</> : t('exp.same_price')}</td>
                         <td className="px-4 py-3 text-ink-soft whitespace-nowrap" dir="ltr">{p.starts_on > today() ? p.starts_on : today()} to {p.ends_on}</td>
                       </tr>
                     )))}

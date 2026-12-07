@@ -31,7 +31,7 @@ p { text-wrap: pretty; }
 @media (min-width: 768px) { .wrap { padding-inline: 32px; } }
 
 /* The ticket stub: the one recurring shape. A card with a perforated tear line and side notches. */
-.stub { position: relative; background: var(--color-paper); border: 1.5px solid var(--color-ink); border-radius: var(--radius-stub); }
+.stub { position: relative; transition: box-shadow .2s, transform .2s; background: var(--color-paper); border: 1.5px solid var(--color-ink); border-radius: var(--radius-stub); }
 .stub-tear { position: relative; border-top: 1.5px dashed var(--color-ink); }
 .stub-tear::before, .stub-tear::after { content: ''; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--stub-bg, var(--color-paper)); border: 1.5px solid var(--color-ink); }
 .stub-tear::before { inset-inline-start: -9.5px; clip-path: inset(0 0 0 50%); }
@@ -59,3 +59,4 @@ p { text-wrap: pretty; }
 .prose-yx a { color: var(--color-teal-deep); text-decoration: underline; }
 
 body:has(#book) .wa-float { display: none; }
+a.stub:hover { box-shadow: 0 14px 30px -14px rgb(11 43 48 / .45); }

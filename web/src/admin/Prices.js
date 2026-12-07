@@ -34,16 +34,21 @@ export default function Prices() {
     if (!rows.length) return setMsg('No rows found. The first sheet needs the supplier columns: attraction, ticket, origins, start, end, then six price columns.')
     const [{ data: exps }, { data: opts }, { data: pers }] = await Promise.all([
       supabase().from('experiences').select('id,source_name,slug'), supabase().from('ticket_options').select('id,experience_id,source_name'),
-      supabase().from('price_periods').select('option_id,starts_on,ends_on,sell_adult,sell_child,sell_trip').limit(5000)])
+      supabase().from('price_periods').select('option_id,starts_on,ends_on,sell_adult,sell_child,sell_trip,list_adult,list_child,list_trip').limit(5000)])
     const expBy = Object.fromEntries((exps || []).map((e) => [e.source_name, e])); const optBy = Object.fromEntries((opts || []).map((o) => [`${o.experience_id}|${o.source_name}`, o]))
-    const oldKey = new Set((pers || []).map((p) => `${p.option_id}|${p.starts_on}|${p.ends_on}|${Number(p.sell_adult || 0)}|${Number(p.sell_child || 0)}|${Number(p.sell_trip || 0)}`))
+    const oldKey = new Set((pers || []).map((p) => `${p.option_id}|${p.starts_on}|${p.ends_on}|${Number(p.list_adult || 0)}|${Number(p.list_child || 0)}|${Number(p.list_trip || 0)}`))
+    const oldBy = Object.fromEntries((pers || []).map((p) => [`${p.option_id}|${p.starts_on}|${p.ends_on}`, p]))
+    const keep = (old, k, list) => { const ol = Number(old?.[`list_${k}`]), os = Number(old?.[`sell_${k}`]); return list != null && ol > 0 && os > 0 && os < ol ? Math.round(list * (os / ol)) : list }
     const groups = {}; let changed = 0
     for (const r of rows) {
       const att = norm(r[0]), tix = norm(r[1]); const g = (groups[att] ||= { att, exp: expBy[att], options: {} })
       const o = (g.options[tix] ||= { tix, origins: norm(r[2]).split(',').map((s) => s.trim()).filter(Boolean), opt: g.exp ? optBy[`${g.exp.id}|${tix}`] : null, periods: [] })
       const p = { starts_on: toDate(r[3], XLSX), ends_on: toDate(r[4], XLSX), sell_adult: num(r[5]), sell_child: num(r[6]), sell_trip: num(r[7]), cost_adult: num(r[8]), cost_child: num(r[9]), cost_trip: num(r[10]) }
+      p.list_adult = p.sell_adult; p.list_child = p.sell_child; p.list_trip = p.sell_trip
+      const old = o.opt ? oldBy[`${o.opt.id}|${p.starts_on}|${p.ends_on}`] : null
+      if (old) { p.sell_adult = keep(old, 'adult', p.list_adult); p.sell_child = keep(old, 'child', p.list_child); p.sell_trip = keep(old, 'trip', p.list_trip) }
       p.active = ((p.sell_adult || 0) + (p.sell_trip || 0)) * (1 - rules.fee_pct / 100) - ((p.cost_adult || 0) + (p.cost_trip || 0)) >= rules.profit_floor
-      if (!o.opt || !oldKey.has(`${o.opt.id}|${p.starts_on}|${p.ends_on}|${p.sell_adult || 0}|${p.sell_child || 0}|${p.sell_trip || 0}`)) changed++
+      if (!o.opt || !oldKey.has(`${o.opt.id}|${p.starts_on}|${p.ends_on}|${p.list_adult || 0}|${p.list_child || 0}|${p.list_trip || 0}`)) changed++
       o.periods.push(p)
     }
     const list = Object.values(groups)
@@ -65,7 +70,7 @@ export default function Prices() {
       const flat = all.flatMap((o) => o.periods.map((p) => ({ o, p })))
       for (let i = 0; i < flat.length; i += 200) {
         const chunk = flat.slice(i, i + 200)
-        const { data, error } = await sb.from('price_periods').insert(chunk.map(({ o, p }) => ({ option_id: o.opt.id, starts_on: p.starts_on, ends_on: p.ends_on, sell_adult: p.sell_adult, sell_child: p.sell_child, sell_trip: p.sell_trip, active: p.active }))).select('id,option_id,starts_on,ends_on,sell_adult,sell_trip')
+        const { data, error } = await sb.from('price_periods').insert(chunk.map(({ o, p }) => ({ option_id: o.opt.id, starts_on: p.starts_on, ends_on: p.ends_on, sell_adult: p.sell_adult, sell_child: p.sell_child, sell_trip: p.sell_trip, list_adult: p.list_adult, list_child: p.list_child, list_trip: p.list_trip, active: p.active }))).select('id,option_id,starts_on,ends_on,sell_adult,sell_trip')
         if (error) throw error
         const pool = [...data]
         const costs = chunk.map(({ o, p }) => { const k = pool.findIndex((d) => d.option_id === o.opt.id && d.starts_on === p.starts_on && d.ends_on === p.ends_on && Number(d.sell_adult || 0) === (p.sell_adult || 0) && Number(d.sell_trip || 0) === (p.sell_trip || 0)); const [d] = pool.splice(k, 1); return { period_id: d.id, cost_adult: p.cost_adult, cost_child: p.cost_child, cost_trip: p.cost_trip } })
@@ -81,7 +86,7 @@ export default function Prices() {
     <div className="grid gap-6">
       <Card className="p-5">
         <h2 className="text-xl font-extrabold">Update prices from the supplier price list</h2>
-        <p className="mt-1 text-sm text-ink-soft">Upload the Excel file. You see what will change before anything is saved. Prices for every ticket in the file are replaced; tickets not in the file are left alone.</p>
+        <p className="mt-1 text-sm text-ink-soft">Upload the Excel file. You see what will change before anything is saved. Standard prices for every ticket in the file are replaced, and any offer you set keeps the same percentage. Tickets not in the file are left alone.</p>
         <input type="file" accept=".xlsx,.xls,.csv" className="mt-4 block text-sm" onChange={(e) => e.target.files?.[0] && readFile(e.target.files[0])} />
         {plan ? (
           <div className="mt-5 rounded-lg bg-mist p-4 text-sm">

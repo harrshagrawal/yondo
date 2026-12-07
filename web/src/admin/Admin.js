@@ -6,6 +6,8 @@ import { useSession, SignIn, NewPassword } from './Auth'
 import Crud from './Crud'
 import Bookings from './Bookings'
 import Prices from './Prices'
+import Offers from './Offers'
+import Partners from './Partners'
 import { Texts, Settings } from './Texts'
 import { Btn, Card, Badge, cx } from './ui'
 
@@ -28,7 +30,7 @@ function Costs({ period }) {
 
 const periodsCfg = (optionId) => ({ table: 'price_periods', title: 'Prices by date', singular: 'price period', filter: { option_id: optionId }, order: [['starts_on']], keepOpen: true,
   list: [['starts_on', 'From'], ['ends_on', 'To'], ['sell_adult', 'Adult', (r) => aed(r.sell_adult)], ['sell_child', 'Child', (r) => aed(r.sell_child)], ['sell_trip', 'Per booking', (r) => aed(r.sell_trip)], ['active', 'On website', yes('active')]],
-  fields: [{ key: 'starts_on', label: 'Valid from', type: 'date' }, { key: 'ends_on', label: 'Valid to', type: 'date' }, { key: 'sell_adult', label: 'Selling price per adult (AED)', type: 'number' }, { key: 'sell_child', label: 'Selling price per child (AED)', type: 'number', help: 'Empty means children pay the adult price.' }, { key: 'sell_trip', label: 'Selling price per booking (AED)', type: 'number', help: 'For jet skis, private flights and other per-vehicle tickets.' }, { key: 'active', label: 'Sell on the website', type: 'bool' }],
+  fields: [{ key: 'starts_on', label: 'Valid from', type: 'date' }, { key: 'ends_on', label: 'Valid to', type: 'date' }, { key: 'list_adult', label: 'Standard price per adult (shown crossed out)', type: 'number' }, { key: 'list_child', label: 'Standard price per child', type: 'number' }, { key: 'list_trip', label: 'Standard price per booking', type: 'number' }, { key: 'sell_adult', label: 'Selling price per adult (AED)', type: 'number' }, { key: 'sell_child', label: 'Selling price per child (AED)', type: 'number', help: 'Empty means children pay the adult price.' }, { key: 'sell_trip', label: 'Selling price per booking (AED)', type: 'number', help: 'For jet skis, private flights and other per-vehicle tickets.' }, { key: 'active', label: 'Sell on the website', type: 'bool' }],
   defaults: { active: true }, extra: (row) => <Costs period={row} /> })
 const optionsCfg = (expId) => ({ table: 'ticket_options', title: 'Ticket types', singular: 'ticket type', filter: { experience_id: expId }, order: [['sort']], keepOpen: true,
   list: [['name', 'Ticket'], ['is_addon', 'Add-on', (r) => (r.is_addon ? 'Yes' : '')], ['active', 'On website', yes('active')], ['sort', 'Order']],
@@ -70,8 +72,8 @@ function configs(cats, partners) {
 
 const NAV = [
   ['dashboard', 'Overview', ['owner', 'ops', 'marketing', 'finance']], ['bookings', 'Bookings', ['owner', 'ops', 'finance']], ['quotes', 'Quote requests', ['owner', 'ops', 'finance']],
-  ['experiences', 'Experiences', ['owner', 'ops', 'marketing', 'finance']], ['categories', 'Types', ['owner', 'ops', 'marketing']], ['prices', 'Price list', ['owner', 'finance']],
-  ['partners', 'Partners', ['owner', 'ops', 'finance']], ['partner_pages', 'Partner pages', ['owner', 'marketing', 'finance']], ['coupons', 'Codes', ['owner', 'marketing', 'finance']],
+  ['experiences', 'Experiences', ['owner', 'ops', 'marketing', 'finance']], ['categories', 'Types', ['owner', 'ops', 'marketing']], ['offers', 'Offers and margins', ['owner', 'finance']], ['prices', 'Price list upload', ['owner', 'finance']],
+  ['partners', 'Partner approvals', ['owner', 'ops', 'finance']], ['partner_pages', 'Partner pages', ['owner', 'marketing', 'finance']], ['coupons', 'Codes', ['owner', 'marketing', 'finance']],
   ['texts', 'Website texts', ['owner', 'marketing']], ['pages', 'Guides and policies', ['owner', 'marketing']], ['faqs', 'Questions', ['owner', 'marketing']], ['reviews', 'Reviews', ['owner', 'marketing']],
   ['site', 'Site settings', ['owner', 'marketing']], ['private', 'Fees and alerts', ['owner']], ['team', 'Team', ['owner']],
 ]
@@ -121,7 +123,7 @@ export default function Admin() {
       </aside>
       <section className="p-4 md:p-7 min-w-0">
         <NewPassword />
-        {tab === 'dashboard' ? <Dashboard role={role} go={setTab} /> : tab === 'bookings' ? <Bookings role={role} /> : tab === 'prices' ? <Prices /> : tab === 'texts' ? <Texts /> : tab === 'site' ? <Settings table="site_settings" /> : tab === 'private' ? <Settings table="private_settings" /> : <Crud key={tab} cfg={cfg[tab]} />}
+        {tab === 'dashboard' ? <Dashboard role={role} go={setTab} /> : tab === 'bookings' ? <Bookings role={role} /> : tab === 'prices' ? <Prices /> : tab === 'offers' ? <Offers /> : tab === 'partners' ? <Partners cfg={cfg.partners} /> : tab === 'texts' ? <Texts /> : tab === 'site' ? <Settings table="site_settings" /> : tab === 'private' ? <Settings table="private_settings" /> : <Crud key={tab} cfg={cfg[tab]} />}
       </section>
     </div>
   )

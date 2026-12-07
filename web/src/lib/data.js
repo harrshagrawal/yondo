@@ -13,7 +13,7 @@ async function rest(path) {
 }
 
 const EXP_LIST = 'id,slug,name,blurb,emirate,area,image,image_alt,featured,on_request,sort,category_id'
-const OPTIONS = 'ticket_options(id,name,note,origins,is_addon,sort,price_periods(id,starts_on,ends_on,sell_adult,sell_child,sell_trip))'
+const OPTIONS = 'ticket_options(id,name,note,origins,is_addon,sort,price_periods(id,starts_on,ends_on,sell_adult,sell_child,sell_trip,list_adult,list_child,list_trip))'
 
 export async function getSettings() {
   const rows = await rest('site_settings?select=key,value')
@@ -37,10 +37,10 @@ export const getCategories = () => rest('categories?select=id,slug,name,blurb,in
 export async function getExperiences() {
   const [exps, prices] = await Promise.all([
     rest(`experiences?select=${EXP_LIST}&active=eq.true&order=sort,slug`),
-    rest('experience_from_price?select=experience_id,from_price,per_trip'),
+    rest('experience_from_price?select=experience_id,from_price,from_list,per_trip,max_off'),
   ])
   const p = Object.fromEntries(prices.map((x) => [x.experience_id, x]))
-  return exps.map((e) => ({ ...e, from: p[e.id]?.from_price != null ? { amount: Number(p[e.id].from_price), perTrip: p[e.id].per_trip } : null }))
+  return exps.map((e) => ({ ...e, from: p[e.id]?.from_price != null ? { amount: Number(p[e.id].from_price), perTrip: p[e.id].per_trip, list: Number(p[e.id].from_list) > Number(p[e.id].from_price) ? Number(p[e.id].from_list) : null, off: Number(p[e.id].max_off) > 0 ? Number(p[e.id].max_off) : null } : null }))
 }
 export async function getExperience(slug) {
   const rows = await rest(`experiences?select=*,${OPTIONS}&slug=eq.${encodeURIComponent(slug)}&active=eq.true&ticket_options.active=eq.true&ticket_options.price_periods.active=eq.true`)

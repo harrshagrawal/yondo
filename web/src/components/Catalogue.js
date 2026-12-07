@@ -29,13 +29,14 @@ export default function Catalogue({ items, cats, emirates, L, base }) {
         {shown.map((e) => (
           <li key={e.slug}>
             <a href={`${base}/experiences/${e.slug}`} className="stub group flex h-full flex-col overflow-hidden">
-              <div className="aspect-[4/3] bg-mist overflow-hidden rounded-t-[12px]">
+              <div className="relative aspect-[4/3] bg-mist overflow-hidden rounded-t-[12px]">
+                {e.off ? <span className="absolute start-3 top-3 z-10 rounded-md bg-sun px-2 py-1 text-[13px] font-extrabold">{L.save.replace('{pct}', e.off)}</span> : null}
                 {e.image ? <img src={img(e.image, 640, 480)} srcSet={srcSet(e.image, [320, 480, 640], 0.75)} sizes="(min-width:1024px) 270px, (min-width:640px) 45vw, 92vw" alt={e.alt} loading="lazy" decoding="async" width="640" height="480" className="h-full w-full object-cover" /> : null}
               </div>
               <div className="p-4 pb-3 flex-1"><p className="text-[13px] text-ink-soft">{e.area}</p><h2 className="mt-1 font-bold text-[17px] leading-snug">{e.name}</h2></div>
               <div className="stub-tear" />
               <div className="px-4 py-3 flex items-center justify-between gap-3">
-                {e.from != null ? <p className="leading-tight"><span className="text-[13px] text-ink-soft">{L.from} </span><span className="font-extrabold text-lg">{aed(e.from)}</span></p> : <p className="font-semibold text-sm">{L.on_request}</p>}
+                {e.from != null ? <p className="leading-tight"><span className="text-[13px] text-ink-soft">{L.from} </span>{e.list ? <s className="text-[13px] text-ink-soft tabular-nums">{aed(e.list)}</s> : null} <span className="font-extrabold text-lg">{aed(e.from)}</span></p> : <p className="font-semibold text-sm">{L.on_request}</p>}
                 <span className="text-sm font-semibold text-teal-deep group-hover:underline">{L.view}</span>
               </div>
             </a>

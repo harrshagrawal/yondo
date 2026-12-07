@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { getSettings, getTexts, getCategories, getExperiences, getReviews, getFaqs } from '@/lib/data'
 import ExperienceCard from '@/components/ExperienceCard'
-import { Faq, JsonLd } from '@/components/Shell'
+import { Faq, JsonLd, Icon } from '@/components/Shell'
 import { img, srcSet } from '@/lib/img'
 import { aed, pick, localePath as lp, waLink } from '@/lib/format'
 import { meta, faqLd } from '@/lib/seo'
 
+const HERO = 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c'
 export const revalidate = 60
 export async function generateMetadata({ params }) {
   const { locale } = await params
@@ -23,53 +24,57 @@ export default async function Home({ params }) {
   const counts = Object.fromEntries(cats.map((c) => [c.id, exps.filter((e) => e.category_id === c.id).length]))
   return (
     <>
-      <section className="bg-mist border-b border-line" style={{ '--stub-bg': 'var(--color-mist)' }}>
-        <div className="wrap grid gap-10 py-12 md:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <section className="relative isolate overflow-hidden bg-ink text-white">
+        <img src={img(HERO, 1800, 900)} srcSet={srcSet(HERO, [640, 1024, 1600, 2000], 0.5)} sizes="100vw" alt="" width="1800" height="900" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/25 rtl:bg-gradient-to-l" />
+        <div className="wrap grid gap-10 pt-12 pb-24 md:pt-20 md:pb-32 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
-            <h1 className="text-[2.35rem] leading-[1.08] font-extrabold md:text-[3.4rem]">{t('hero.title')}</h1>
-            <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-[56ch]">{t('hero.sub')}</p>
-            <form action={lp(locale, '/experiences')} className="mt-7 flex max-w-xl gap-2" role="search">
-              <input name="q" type="search" className="field !py-3.5" placeholder={t('hero.search')} aria-label={t('hero.search')} />
-              <button className="btn btn-primary shrink-0">{t('hero.search_btn')}</button>
+            <h1 className="text-[2.35rem] leading-[1.06] font-extrabold md:text-[3.6rem]">{t('hero.title')}</h1>
+            <p className="mt-5 text-lg text-white/85 leading-relaxed max-w-[54ch]">{t('hero.sub')}</p>
+            <form action={lp(locale, '/experiences')} className="mt-7 flex max-w-xl gap-2 rounded-2xl bg-paper p-2" role="search">
+              <input name="q" type="search" className="field !border-0 !py-3 !shadow-none" placeholder={t('hero.search')} aria-label={t('hero.search')} />
+              <button className="btn btn-sun shrink-0">{t('hero.search_btn')}</button>
             </form>
-            <dl className="mt-9 grid gap-5 sm:grid-cols-3">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="border-s-[3px] border-sun ps-3.5">
-                  <dt className="font-bold">{t(`assure.${i}t`)}</dt><dd className="mt-1 text-sm text-ink-soft leading-relaxed">{t(`assure.${i}d`)}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/80"><span>{t('hero.popular')}</span>
+              {featured.slice(0, 4).map((e) => <Link key={e.slug} href={lp(locale, `/experiences/${e.slug}`)} className="rounded-full border border-white/40 px-3 py-1 hover:bg-white hover:text-ink">{pick(e.name, locale)}</Link>)}</p>
           </div>
           {lead ? (
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <Link href={lp(locale, `/experiences/${lead.slug}`)} className="stub block overflow-hidden bg-paper">
-                <img src={img(lead.image, 900, 620)} srcSet={srcSet(lead.image, [480, 720, 900, 1200], 0.69)} sizes="(min-width:1024px) 480px, 92vw" alt={lead.image_alt || pick(lead.name, locale)}
-                  width="900" height="620" fetchPriority="high" className="aspect-[900/620] w-full object-cover rounded-t-[12px]" />
-                <div className="p-5 pe-28">
-                  <p className="text-[13px] text-ink-soft">{lead.area}</p>
-                  <p className="mt-1 text-xl font-extrabold leading-snug">{pick(lead.name, locale)}</p>
-                </div>
+            <div className="relative mx-auto hidden w-full max-w-sm lg:block" style={{ '--stub-bg': 'transparent' }}>
+              <Link href={lp(locale, `/experiences/${lead.slug}`)} className="stub block overflow-hidden bg-paper text-ink shadow-2xl">
+                <img src={img(lead.image, 700, 420)} alt={lead.image_alt || pick(lead.name, locale)} width="700" height="420" className="aspect-[5/3] w-full object-cover rounded-t-[12px]" />
+                <div className="p-5 pe-24"><p className="text-[13px] text-ink-soft">{lead.area}</p><p className="mt-1 text-xl font-extrabold leading-snug">{pick(lead.name, locale)}</p></div>
                 <div className="stub-tear" />
-                <div className="flex items-center justify-between p-5 pe-28">
-                  <p><span className="text-sm text-ink-soft">{t('card.from')} </span><span className="text-2xl font-extrabold">{aed(lead.from.amount)}</span><span className="block text-[13px] text-ink-soft">{t('card.per_person')}</span></p>
-                  <span className="font-semibold text-teal-deep">{t('card.view')}</span>
+                <div className="flex items-center justify-between p-5 pe-24">
+                  <p><span className="text-sm text-ink-soft">{t('card.from')} </span>{lead.from.list ? <s className="text-sm text-ink-soft">{aed(lead.from.list)}</s> : null} <span className="text-2xl font-extrabold">{aed(lead.from.amount)}</span><span className="block text-[13px] text-ink-soft">{t('card.per_person')}</span></p>
                 </div>
               </Link>
-              <img src="/mascot/wave-phone.webp" alt="" width="150" height="210" className="pointer-events-none absolute -bottom-6 -end-3 h-44 w-auto drop-shadow-xl md:h-52" />
+              <img src="/mascot/wave-phone.webp" alt="" width="150" height="210" className="pointer-events-none absolute -bottom-8 -end-6 h-52 w-auto drop-shadow-xl" />
             </div>
           ) : null}
         </div>
       </section>
 
+      <section className="wrap relative z-10 -mt-14 md:-mt-16">
+        <dl className="grid gap-px overflow-hidden rounded-2xl border-[1.5px] border-ink bg-ink shadow-xl sm:grid-cols-3">
+          {[['tag', 1], ['ticket', 2], ['chat', 3]].map(([icon, i]) => (
+            <div key={i} className="flex gap-3.5 bg-paper p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun"><Icon name={icon} size={22} /></span>
+              <div><dt className="font-bold">{t(`assure.${i}t`)}</dt><dd className="mt-0.5 text-sm text-ink-soft leading-relaxed">{t(`assure.${i}d`)}</dd></div>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section className="wrap pt-16">
         <h2 className="text-2xl font-extrabold md:text-3xl">{t('home.categories')}</h2>
-        <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
+        <ul className="mt-6 -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 lg:grid-cols-7">
           {cats.map((c) => (
-            <li key={c.slug}>
-              <Link href={lp(locale, `/explore/${c.slug}`)} className="group block">
-                <div className="aspect-square overflow-hidden rounded-xl bg-mist"><img src={img(c.image, 320, 320)} alt="" loading="lazy" width="320" height="320" className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform" /></div>
-                <p className="mt-2.5 font-bold leading-snug group-hover:text-teal-deep">{pick(c.name, locale)}</p>
-                <p className="text-[13px] text-ink-soft">{c.on_request ? t('card.on_request') : counts[c.id]}</p>
+            <li key={c.slug} className="w-40 shrink-0 snap-start md:w-auto">
+              <Link href={lp(locale, `/explore/${c.slug}`)} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink">
+                <img src={img(c.image, 360, 480)} alt="" loading="lazy" width="360" height="480" className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+                <span className="absolute inset-x-3 bottom-3 text-white"><span className="block font-bold leading-snug">{pick(c.name, locale)}</span>
+                  <span className="text-[13px] text-white/80">{c.on_request ? t('card.on_request') : `${counts[c.id]} ${t('nav.experiences').toLowerCase()}`}</span></span>
               </Link>
             </li>
           ))}

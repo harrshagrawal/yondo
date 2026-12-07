@@ -13,16 +13,17 @@ export function periodFor(option, date) {
 }
 export function fromPrice(exp) {
   const t = today()
-  let min = null, perTrip = false
+  let min = null, perTrip = false, list = null
   for (const o of exp.ticket_options || []) {
     if (o.is_addon) continue
     for (const p of o.price_periods || []) {
       if (p.ends_on < t) continue
       const v = p.sell_adult ?? p.sell_trip
-      if (v != null && (min == null || Number(v) < min)) { min = Number(v); perTrip = p.sell_adult == null }
+      if (v != null && (min == null || Number(v) < min)) { min = Number(v); perTrip = p.sell_adult == null; const l = Number(p.list_adult ?? p.list_trip); list = l > min ? l : null }
     }
   }
-  return min == null ? null : { amount: min, perTrip }
+  return min == null ? null : { amount: min, perTrip, list }
 }
+export const offPct = (sell, list) => (list != null && sell != null && Number(list) > Number(sell) ? Math.round(100 * (1 - Number(sell) / Number(list))) : 0)
 export const waLink = (number, text) => `https://wa.me/${String(number || '').replace(/[^0-9]/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 export const localePath = (locale, path = '/') => (locale === 'en' ? path : `/${locale}${path === '/' ? '' : path}`)

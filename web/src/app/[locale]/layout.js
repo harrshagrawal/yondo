@@ -2,7 +2,7 @@ import '../globals.css'
 import { notFound } from 'next/navigation'
 import { LOCALES, SITE_URL } from '@/lib/config'
 import { getSettings, getTexts, getCategories } from '@/lib/data'
-import { Header, Footer, JsonLd, WhatsAppIcon } from '@/components/Shell'
+import { Header, Footer, JsonLd, WhatsAppIcon, TrustStrip } from '@/components/Shell'
 import { orgLd } from '@/lib/seo'
 import { waLink } from '@/lib/format'
 
@@ -19,6 +19,7 @@ export default async function Layout({ children, params }) {
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded focus:bg-sun focus:px-3 focus:py-2">Skip to content</a>
+        <TrustStrip t={t} settings={settings} />
         <Header locale={locale} t={t} settings={settings} />
         <main id="main">{children}</main>
         <Footer locale={locale} t={t} settings={settings} categories={categories} />

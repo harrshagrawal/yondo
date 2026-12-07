@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '@/lib/browser'
-import { aed, periodFor, today, waLink, localePath } from '@/lib/format'
+import { aed, periodFor, today, waLink, localePath, offPct } from '@/lib/format'
 
 function Stepper({ value, onChange, label, max = 99 }) {
   return (
@@ -130,14 +130,14 @@ export default function BookingPanel({ exp, options, L, locale, whatsapp, partne
               <li key={o.id} className={`py-3.5 ${on ? '-mx-5 bg-mist px-5' : ''}`}>
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-semibold leading-snug text-[15px]">{o.name[locale] || o.name.en}{o.is_addon ? <span className="ms-2 align-middle rounded bg-sun px-1.5 py-0.5 text-[11px] font-semibold">{L.addon}</span> : null}</p>
-                  {p ? <p className="text-end shrink-0 font-bold tabular-nums">{aed(p.sell_adult ?? p.sell_trip)}</p> : null}
+                  {p ? <p className="text-end shrink-0 leading-tight">{offPct(p.sell_adult ?? p.sell_trip, p.list_adult ?? p.list_trip) ? <><span className="rounded bg-sun px-1.5 py-0.5 text-[11px] font-extrabold">−{offPct(p.sell_adult ?? p.sell_trip, p.list_adult ?? p.list_trip)}%</span> <s className="text-[13px] text-ink-soft tabular-nums">{aed(p.list_adult ?? p.list_trip)}</s><br /></> : null}<span className="font-bold tabular-nums">{aed(p.sell_adult ?? p.sell_trip)}</span></p> : null}
                 </div>
                 {!p ? <p className="mt-1 text-[13px] text-alert">{L.no_price_date}</p> : !(open[o.id] || on) ? (
                   <button type="button" className="mt-2 text-sm font-semibold text-teal-deep underline underline-offset-2" onClick={() => { setOpen((x) => ({ ...x, [o.id]: true })); set(o.id, p.sell_adult != null ? 'a' : 'u', 1) }}>{L.select}</button>
                 ) : (
                   <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
                     {p.sell_adult != null ? <Stepper label={p.sell_child != null ? L.adults : L.people} value={q.a} onChange={(v) => set(o.id, 'a', v)} /> : null}
-                    {p.sell_adult != null && p.sell_child != null ? <div className="flex items-center gap-2"><Stepper label={L.children} value={q.c} onChange={(v) => set(o.id, 'c', v)} /><span className="text-[13px] text-ink-soft tabular-nums">{aed(p.sell_child)}</span></div> : null}
+                    {p.sell_adult != null && p.sell_child != null ? <div className="flex items-center gap-2"><Stepper label={L.children} value={q.c} onChange={(v) => set(o.id, 'c', v)} /><span className="text-[13px] text-ink-soft tabular-nums">{offPct(p.sell_child, p.list_child) ? <s>{aed(p.list_child)}</s> : null} {aed(p.sell_child)}</span></div> : null}
                     {p.sell_adult == null && p.sell_trip != null ? <Stepper label={L.units} value={q.u} onChange={(v) => set(o.id, 'u', v)} max={20} /> : null}
                   </div>
                 )}
@@ -152,6 +152,7 @@ export default function BookingPanel({ exp, options, L, locale, whatsapp, partne
         {error ? <p className="mt-3 text-sm font-medium text-alert" role="alert">{error}</p> : null}
         <button type="button" className="btn btn-sun w-full mt-4 text-[17px] !py-3.5" onClick={() => { if (!chosen.length) return setError(L.pick_first); setError(''); setStep(2); document.getElementById('book')?.scrollIntoView({ block: 'start' }) }}>{L.continue}</button>
         <p className="mt-2.5 text-center text-[13px] text-ink-soft">{L.no_charge}</p>
+        {L.points ? <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-[13.5px]">{L.points.map((x) => <li key={x} className="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 text-teal" aria-hidden="true"><path d="M9.5 16.2l-4-4-1.400 1.400 5.400 5.400 10.400-10.400-1.400-1.400z" /></svg>{x}</li>)}</ul> : null}
       </div>
     </div>
   )
