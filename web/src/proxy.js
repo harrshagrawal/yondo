@@ -1,20 +1,13 @@
-import { NextResponse } from 'next/server'
-
-const LOCALES = ['en', 'ar', 'ru']
-// Public pages live under /[locale]. English is served without a prefix.
-export function proxy(request) {
-  const { pathname } = request.nextUrl
-  const first = pathname.split('/')[1]
-  if (first === 'en') {
-    const url = request.nextUrl.clone()
-    url.pathname = pathname.replace(/^\/en(\/|$)/, '/') || '/'
-    return NextResponse.redirect(url, 308)
-  }
-  if (LOCALES.includes(first)) return NextResponse.next()
-  const url = request.nextUrl.clone()
-  url.pathname = `/en${pathname === '/' ? '' : pathname}`
-  return NextResponse.rewrite(url)
-}
-export const config = {
-  matcher: ['/((?!_next/|api/|admin$|admin/|partner$|partner/|mascot/|sitemap\\.xml$|robots\\.txt$|llms\\.txt$|manifest\\.webmanifest$|.*\\.[a-zA-Z0-9]+$).*)'],
+// The site is offline. Every address, including the panel, images and sitemap,
+// answers 410 Gone so visitors see nothing and search engines drop the pages.
+// To bring the site back, revert the commit that added this version.
+export function proxy() {
+  return new Response('This page is no longer available.', {
+    status: 410,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive',
+      'Cache-Control': 'no-store',
+    },
+  })
 }
